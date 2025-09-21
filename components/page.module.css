@@ -1,0 +1,408 @@
+.container {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  color: white;
+  overflow-x: hidden;
+  position: relative;
+}
+
+.header {
+  text-align: center;
+  padding: 130px 20px 40px;
+  position: relative;
+  z-index: 15;
+  color: white;
+}
+
+.header h1 {
+  font-size: 4rem;
+  font-weight: 700;
+  margin-bottom: -100px;
+  background: linear-gradient(135deg, #1e3c72,rgb(34, 33, 33));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  position: relative;
+  z-index: 15;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.header-text {
+  font-size: 0.85rem;
+  color: #fff;
+  background-color:rgb(31, 68, 159);
+  padding: 6px 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 25px;
+  max-width: 800px;
+  width: auto;
+}
+
+.dot {
+  width: 5px;
+  height: 5px;
+  background-color: #fff;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+.main-title {
+  font-size: 4rem !important;
+  font-weight: 700 !important;
+  margin-bottom: -100px !important;
+  position: relative !important;
+  z-index: 15 !important;
+}
+
+.header p {
+  font-size: 1.2rem;
+  opacity: 0.9;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.services-carousel {
+  display: flex;
+  height: 500px;
+  margin: 40px 20px;
+  margin-top: 80px;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  perspective: 1000px;
+  position: relative;
+  z-index: 10;
+}
+
+.service-card {
+  flex: 1;
+  height: 100%;
+  border-radius: 30px;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.01s cubic-bezier(0.25, 0.1, 0.25, 1);
+  overflow: hidden;
+  max-width: 400px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  animation: slideIn 0.1s ease forwards;
+  opacity: 0;
+  transform: translateY(50px);
+  z-index: 5;
+  will-change: transform, flex, filter;
+}
+
+.service-card:nth-child(1) { animation-delay: 0.02s; }
+.service-card:nth-child(2) { animation-delay: 0.04s; }
+.service-card:nth-child(3) { animation-delay: 0.06s; }
+.service-card:nth-child(4) { animation-delay: 0.08s; }
+.service-card:nth-child(5) { animation-delay: 0.1s; }
+.service-card:nth-child(6) { animation-delay: 0.12s; }
+
+.service-card.expanded {
+  flex: 3;
+  max-width: none;
+  transform: translateY(-10px);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+  z-index: 12;
+}
+
+.service-card:not(.expanded) {
+  filter: brightness(1);
+}
+
+.services-carousel.has-expanded .service-card:not(.expanded) {
+  flex: 0.5;
+  transform: scale(0.95);
+  filter: brightness(0.7);
+  transition: all 0.1s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.card-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 500px;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.1s cubic-bezier(0.25, 0.1, 0.25, 1);
+  will-change: transform;
+}
+
+.service-card.expanded .card-background {
+  transform: scale(1.05);
+}
+
+.card-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(45deg, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.3));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 30px;
+  z-index: 2;
+}
+
+.card-icon {
+  font-size: 3rem;
+  margin-bottom: 20px;
+  opacity: 0.9;
+  transition: all 0.1s ease;
+  text-align: center;
+  will-change: transform;
+}
+
+.service-card.expanded .card-icon {
+  transform: scale(1.2);
+  margin-bottom: 30px;
+}
+
+.card-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+  text-align: center;
+  transition: all 0.1s ease;
+  white-space: nowrap;
+  line-height: 1.4;
+  will-change: transform, font-size;
+  transform-origin: center center;
+  position: relative;
+}
+
+/* Vertical text for non-expanded cards when carousel has expanded card */
+.services-carousel.has-expanded .service-card:not(.expanded) .card-title {
+  transform: rotate(-90deg);
+  font-size: 1.1rem;
+  white-space: nowrap;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-90deg);
+  margin: 0;
+}
+
+/* Horizontal text for expanded card */
+.service-card.expanded .card-title {
+  transform: rotate(0deg);
+  font-size: 2rem;
+  margin-bottom: 25px;
+  position: relative;
+  top: auto;
+  left: auto;
+  transform: translate(0, 0) rotate(0deg);
+}
+
+.card-content {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.05s ease;
+  text-align: center;
+  will-change: opacity, transform;
+}
+
+/* Show content only for expanded cards */
+.service-card.expanded .card-content {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.01s;
+}
+
+.card-description {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 25px;
+  opacity: 0.9;
+}
+
+.card-features {
+  list-style: none;
+  margin-bottom: 25px;
+  padding: 0;
+}
+
+.card-features li {
+  padding: 5px 0;
+  font-size: 0.9rem;
+  opacity: 0.8;
+  position: relative;
+  padding-left: 20px;
+}
+
+.card-features li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: #4ecdc4;
+  font-weight: bold;
+}
+
+.card-button {
+  background: linear-gradient(45deg, #4ecdc4, #44a08d);
+  border: none;
+  padding: 12px 25px;
+  border-radius: 25px;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.05s ease;
+  transform: translateY(20px);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.service-card.expanded .card-button {
+  transform: translateY(0);
+  opacity: 1;
+  transition-delay: 0.02s;
+}
+
+.card-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(78, 205, 196, 0.4);
+  transition: all 0.05s ease;
+}
+
+/* Adjust card overlay for vertical text */
+.services-carousel.has-expanded .service-card:not(.expanded) .card-overlay {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.service-card.expanded .card-overlay {
+  justify-content: space-between;
+  align-items: stretch;
+}
+
+/* Hide icon for non-expanded cards when any card is expanded */
+.services-carousel.has-expanded .service-card:not(.expanded) .card-icon {
+  display: none;
+}
+
+.service-card.expanded .card-icon {
+  display: block;
+}
+
+.service-academy { background: linear-gradient(135deg, #667eea, #764ba2); }
+.service-rental { background: linear-gradient(135deg, #f093fb, #f5576c); }
+.service-events { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+.service-infrastructure { background: linear-gradient(135deg, #43e97b, #38f9d7); }
+.service-elv { background: linear-gradient(135deg, #fa709a, #fee140); }
+.service-amc { background: linear-gradient(135deg, #a8edea, #fed6e3); }
+
+/* Responsive design */
+@media (max-width: 1200px) {
+  .services-carousel {
+    height: 450px;
+    margin: 40px 10px;
+    margin-top: 50px;
+  }
+  .header h1, .main-title {
+    font-size: 3rem !important;
+    margin-bottom: -80px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .services-carousel {
+    flex-direction: column;
+    height: auto;
+    gap: 15px;
+    margin-top: 20px;
+  }
+  .service-card {
+    max-width: none;
+    height: 100px;
+    flex: none;
+    transition: all 0.05s cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+  .service-card.expanded {
+    height: 300px;
+    flex: none;
+  }
+  
+  /* Mobile vertical text adjustments - keep horizontal on mobile */
+  .services-carousel.has-expanded .service-card:not(.expanded) .card-title {
+    transform: rotate(0deg);
+    position: relative;
+    top: auto;
+    left: auto;
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+  }
+  
+  .services-carousel.has-expanded .service-card:not(.expanded) .card-icon {
+    opacity: 0.7;
+    transform: scale(0.8);
+    display: block;
+  }
+  
+  .card-title {
+    transform: rotate(0deg);
+    font-size: 1.3rem;
+  }
+  .header h1, .main-title {
+    font-size: 2.5rem !important;
+    margin-bottom: -50px !important;
+  }
+  .header p {
+    font-size: 1rem;
+  }
+}
+
+/* Floating particles background */
+.floating-particles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  animation: float 20s linear infinite;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(100vh) translateX(0px);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100px) translateX(100px);
+    opacity: 0;
+  }
+}
